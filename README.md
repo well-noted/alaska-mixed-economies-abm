@@ -6,35 +6,23 @@ Version v1.0.0 · GPL v3 or later · Thomas Tuoti
 
 ![The 3D floors view of Wainwright's 66 layers turning once around: a stack of translucent floors, one for each layer and colored by its relation, with the households as the same ring of nodes on every floor and the flows as arcs.](info/floors-rotating.gif)
 
-*Wainwright, intact: `setup` with `seed` 42, the 3D floors view, the camera turning once around the stack (52 frames). Rendered by Logos modeling software.*
-
-![The Wainwright network coming apart as households leave one at a time, the most productive first: removed households turn into red rings and the flows they took into faded red lines.](info/coming-apart.gif)
-
-*Wainwright under `go`: `seed` 42, households, targeted, cascade "none", `network-view` "current" ("rings by giving", "species group", "main flows"). From the intact community to 40 households removed, one frame per removal. Rendered by NetLogo 7.0.4.*
-
-![Wainwright's households in the view, in three sectors (marine, land and river species) with the households that gave the most near the middle and those that only received on the outer ring, joined by flows colored by species group.](info/view-intact.png)
-
-*Wainwright, intact: `setup` with `seed` 42, `network-view` "current", `view-layout` "rings by giving", `color-flows-by` "species group", `flow-detail` "main flows". Rendered by NetLogo 7.0.4.*
-
-![The 3D floors view of Wainwright's layers: a tall stack of translucent floors, one for each of the model's 66 layers, each floor colored by its relation, with the households as the same ring of nodes on every floor and the flows as arcs between them.](info/floors-view.png)
-
-*Wainwright, intact: `setup` with `seed` 42, then the 3D view tab (floors grouped marine, land, river, help). Rendered by Logos modeling software.*
-
-![A close-up of four floors of the view: Bowhead small feast (brown), household share (purple), cooperative harvest (blue) and contribution (pink), with the flows drawn as arcs between the households on each floor.](info/floors-closeup.png)
-
-*Four of the 66 floors, the bowhead ones with the most flows, with the floor spacing raised to 16: `seed` 42, intact, Wainwright. Rendered by Logos modeling software.*
-
-![Nine small charts of relative interconnectedness against the fraction removed, for households, relations and species in Wainwright, Kaktovik, and Venetie: the published curve and this model's curve lie on each other.](info/baggio-fig3-curves.png)
-
-*Baggio et al. (2016), Fig. 3, targeted curves, beside this model's own: the red curves are the values in `data/baggio-fig3.csv` (read from the published figure); the blue are what the model's `run-curve` draws for the same community and unit (`seed` 42, headless). Drawn with matplotlib.*
+<sup>*Wainwright, intact: `setup` with `seed` 42, the 3D floors view, the camera turning once around the stack (52 frames). Rendered by Logos modeling software.*</sup>
 
 ## What it is
 
 The households in this model belong to three communities in Alaska: [Wainwright](https://icas-nsn.gov/wainright/) and [Kaktovik](https://icas-nsn.gov/kaktovik/), Iñupiat communities on the Arctic coast of the North Slope, and Venetie, a Gwich'in Athabascan community in the interior. The networks come from what the households themselves told a survey in 2009 and 2010, carried out by researchers of the University of Alaska Fairbanks together with the communities.
 
+![Wainwright's households in the view, in three sectors (marine, land and river species) with the households that gave the most near the middle and those that only received on the outer ring, joined by flows colored by species group.](info/view-intact.png)
+
+<sup>*Wainwright, intact: `setup` with `seed` 42, `network-view` "current", `view-layout` "rings by giving", `color-flows-by` "species group", `flow-detail` "main flows". Rendered by NetLogo 7.0.4.*</sup>
+
 Every flow is of one species (beluga, bowhead, caribou, char, ducks, geese, grayling, moose, salmon, seal, sheep, smelt, berries) in one relation (sharing, cooperative harvest, helper share, household share, trading, small feast, contribution of fuel or items, equipment lending, cash sharing). Each species-and-relation pair is a layer of a multiplex network: the same households, one network of links for each layer.
 
 The model asks the question of the article it follows (Baggio et al. 2016): **what does the community lose if parts of it go?** A part is a household, a relation, or a species. The answer is read as the relative interconnectedness: how much of the intact community's interconnection is left, from 1 (all of it) to 0 (none).
+
+![The Wainwright network coming apart as households leave one at a time, the most productive first: removed households turn into red rings and the flows they took into faded red lines.](info/coming-apart.gif)
+
+<sup>*Wainwright under `go`: `seed` 42, households, targeted, cascade "none", `network-view` "current" ("rings by giving", "species group", "main flows"). From the intact community to 40 households removed, one frame per removal. Rendered by NetLogo 7.0.4.*</sup>
 
 **This model is a replication of a published analysis, not a portrait of these communities.** It knows nothing of their histories, their law, their languages, or what sharing means to them. A household that is "removed" here is a thought experiment on a network, not a statement about any real household or community.
 
@@ -70,6 +58,10 @@ Carroll, S. R., Garba, I., Figueroa-Rodríguez, O. L., Holbrook, J., Lovett, R.,
 
 The model follows the article, so its results are mostly about how closely it matches the published curves (Info tab, section "How it follows the article, and where it does not").
 
+![Nine small charts of relative interconnectedness against the fraction removed, for households, relations and species in Wainwright, Kaktovik, and Venetie: the published curve and this model's curve lie on each other.](info/baggio-fig3-curves.png)
+
+<sup>*Baggio et al. (2016), Fig. 3, targeted curves, beside this model's own: the red curves are the values in `data/baggio-fig3.csv` (read from the published figure); the blue are what the model's `run-curve` draws for the same community and unit (`seed` 42, headless). Drawn with matplotlib.*</sup>
+
 - Of the 18 targeted curves of the article's Fig. 3, **13** come out to the four decimals the figure can be read to, over their whole length. **2** (the relation curves of Kaktovik and Venetie) agree to four decimals in their first steps and are within 0.4% and 0.2% after. **3** do not fit: Wainwright's marine and riverine curves and Kaktovik's riverine curve.
 
 - The random curves, means of many runs, agree with the figure within what such a mean allows.
@@ -82,7 +74,15 @@ The model follows the article, so its results are mostly about how closely it ma
 
 You need [NetLogo](https://ccl.northwestern.edu/netlogo/) 7.0.4 (free). Open `alaska-mixed-economies.nlogox`, choose a `community`, press `setup`. The Info tab is inside the model file. NetLogo shows the 2D world and the Info; the 3D floors view of the layers (the pictures above) needs a 3D tab, which NetLogo does not have.
 
+![The 3D floors view of Wainwright's layers: a tall stack of translucent floors, one for each of the model's 66 layers, each floor colored by its relation, with the households as the same ring of nodes on every floor and the flows as arcs between them.](info/floors-view.png)
+
+<sup>*Wainwright, intact: `setup` with `seed` 42, then the 3D view tab (floors grouped marine, land, river, help). Rendered by Logos modeling software.*</sup>
+
 The model reads the authors' edge files from the folder named in `data-folder`, which is `data/alaska/` in this repository.
+
+![A close-up of four floors of the view: Bowhead small feast (brown), household share (purple), cooperative harvest (blue) and contribution (pink), with the flows drawn as arcs between the households on each floor.](info/floors-closeup.png)
+
+<sup>*Four of the 66 floors, the bowhead ones with the most flows, with the floor spacing raised to 16: `seed` 42, intact, Wainwright. Rendered by Logos modeling software.*</sup>
 
 Settings to try first:
 
@@ -94,7 +94,7 @@ Settings to try first:
 
 ![The model's plots after run curve for Wainwright's households, targeted: its own curve and the published curve nearly on top of each other, the gap plot below, and the flow plot.](info/plots.png)
 
-*The plots after `run curve` for Wainwright's households, targeted.*
+<sup>*The plots after `run curve` for Wainwright's households, targeted.*</sup>
 
 ## Analysis notebook
 
